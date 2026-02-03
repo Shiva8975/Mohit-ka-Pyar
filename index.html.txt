@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Forever Valentine? 🌹</title>
+
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --soft-pink: #ffccd5;
+            --dark-pink: #c9184a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffecd2, #fcb69f);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Falling Hearts & Petals */
+        .petal {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+            font-size: 20px;
+            animation: fall 5s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Main Card */
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            z-index: 10;
+            max-width: 500px;
+            text-align: center;
+            border: 2px solid white;
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); box-shadow: 0 25px 60px rgba(255, 77, 109, 0.3); }
+            100% { transform: scale(1); }
+        }
+
+        h1 { 
+            color: var(--dark-pink); 
+            font-size: 2.5rem; 
+            margin-bottom: 20px;
+        }
+
+        .decision-text {
+            color: var(--primary-pink);
+            font-weight: bold;
+            margin-bottom: 40px;
+            display: block;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 20px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        #yesBtn { 
+            background: linear-gradient(45deg, #ff4d6d, #ff758f); 
+            color: white; 
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+        }
+
+        #noBtn { 
+            background-color: #eee; 
+            color: #777; 
+            position: relative;
+        }
+
+        /* Page Transition */
+        .hidden { display: none !important; }
+
+        /* Success Page */
+        .success-img {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 8px solid var(--primary-pink);
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .final-msg {
+            font-size: 24px;
+            color: var(--dark-pink);
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAGE 1 -->
+    <div id="page1" class="container">
+        <h1>Will You Be My Valentine? 😍</h1>
+
+        <span class="decision-text">
+            Choose wisely I’m already covered in your decision....💕
+        </span>
+
+        <div class="btn-group">
+            <button id="yesBtn" onclick="showSuccess()">Yes</button>
+            <button id="noBtn" onmouseover="moveNoButton()">No</button>
+        </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div id="page2" class="container hidden">
+        <p style="color:#888;">You clicked ‘Yes’ about 500 kisses ago 😘</p>
+
+        <img src="pic.1.jpg"
+             alt="Our Picture"
+             class="success-img"
+             onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=400'">
+
+        <div class="final-msg">Happy Valentine Day Babby ❤️🌹</div>
+
+        <p class="quote">Smart move 😏 I was rooting for you</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <script>
+        /* Falling icons */
+        const icons = ['🌹', '❤️', '🌸', '💖', '✨'];
+
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.innerText = icons[Math.floor(Math.random() * icons.length)];
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            petal.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            document.body.appendChild(petal);
+            setTimeout(() => petal.remove(), 5000);
+        }
+
+        setInterval(createPetal, 200);
+
+        /* Runaway No Button */
+        function moveNoButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 60);
+
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        /* Success Page */
+        function showSuccess() {
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+
+            const end = Date.now() + 4000;
+            const colors = ['#ff4d6d', '#ff758f', '#c9184a'];
+
+            (function frame() {
+                confetti({
+                    particleCount: 2,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors
+                });
+                confetti({
+                    particleCount: 2,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors
+                });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            })();
+        }
+    </script>
+
+</body>
+</html>
